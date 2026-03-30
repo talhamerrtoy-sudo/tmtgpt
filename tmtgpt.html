@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>TMTGPT - Profesyonel Masal Jeneratörü</title>
+    <style>
+        body { background: #0a0a0a; color: #333; font-family: 'Georgia', serif; margin: 0; display: flex; justify-content: center; align-items: center; height: 100vh; }
+        
+        /* GİRİŞ ANİMASYONU */
+        #loading { position: fixed; inset: 0; background: #000; z-index: 100; display: flex; flex-direction: column; justify-content: center; align-items: center; animation: fadeOut 1s forwards 2s; }
+        .tmt-logo { font-size: 50px; color: #ff9800; font-weight: bold; letter-spacing: 5px; animation: glow 1s infinite alternate; }
+        @keyframes glow { from { opacity: 0.5; } to { opacity: 1; text-shadow: 0 0 20px #ff9800; } }
+        @keyframes fadeOut { to { opacity: 0; visibility: hidden; } }
+
+        .paper { width: 95%; max-width: 800px; background: #fff; height: 90vh; border-radius: 10px; box-shadow: 0 0 40px rgba(0,0,0,0.8); display: flex; flex-direction: column; }
+        .header { background: #ff9800; padding: 20px; text-align: center; font-size: 1.4rem; font-weight: bold; color: #000; border-bottom: 3px solid #333; }
+        
+        /* ORTA KISIM TASARIMI */
+        .scroll-area { flex: 1; padding: 40px; overflow-y: auto; line-height: 1.8; font-size: 1.2rem; text-align: justify; border-bottom: 2px solid #eee; display: flex; align-items: center; justify-content: center; }
+        .welcome-box { text-align: center; animation: fadeIn 1.5s ease-in-out; }
+        .welcome-box h2 { color: #ff9800; font-size: 2.2rem; margin-bottom: 10px; text-shadow: 1px 1px 2px #000; }
+        .welcome-box p { color: #555; font-style: italic; font-size: 1.1rem; }
+        
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .controls { background: #1a1a1a; padding: 20px; display: grid; grid-template-columns: 2fr 1fr; gap: 15px; }
+        select, button { padding: 15px; border-radius: 8px; border: none; font-size: 1rem; cursor: pointer; }
+        select { background: #333; color: white; border: 1px solid #444; }
+        button { background: #ff9800; color: #000; font-weight: bold; transition: 0.3s; box-shadow: 0 4px 0 #b36b00; }
+        button:hover { background: #fff; transform: translateY(-2px); box-shadow: 0 6px 0 #b36b00; }
+        button:active { transform: translateY(2px); box-shadow: none; }
+        
+        /* MASAL YAZISI STİLİ */
+        .story-content { align-self: flex-start; width: 100%; color: #222; }
+    </style>
+</head>
+<body>
+
+<div id="loading">
+    <div class="tmt-logo">TMTGPT</div>
+    <p style="color: #666;">Yapay Zeka İzleri Temizleniyor... [4GB RAM OK]</p>
+</div>
+
+<div class="paper">
+    <div class="header">🦁 TMTGPT v9.1 - AKADEMİK MASAL ARŞİVİ</div>
+    <div id="textOutput" class="scroll-area">
+        <div class="welcome-box">
+            <h2>TMTGPT'ye Hoş Geldiniz!</h2>
+            <p>Sizin için en özgün ve edebi masalları hazırladım.<br>Lütfen aşağıdan bir <b>Konu Seçin</b> ve masalı dökün.</p>
+        </div>
+    </div>
+    <div class="controls">
+        <select id="topicSelect">
+            <option value="">-- 10 Farklı Konu Seçeneği --</option>
+            <option value="1">Dürüstlük: Gümüş Gölün Sırrı</option>
+            <option value="2">Kibir: Mağrur Kartalın Sonu</option>
+            <option value="3">Cesaret: Korkusunu Yenen Karınca</option>
+            <option value="4">Paylaşmak: Cömert Çınar Ağacı</option>
+            <option value="5">Azim: Kaplumbağanın Büyük Yarışı</option>
+            <option value="6">Özgüven: Şarkı Söyleyen Dertli Kurt</option>
+            <option value="7">Dostluk: Yaralı Serçe ve Eski Çınar</option>
+            <option value="8">Sabır: Dağın Kalbindeki Mücevher</option>
+            <option value="9">Adalet: Ormanın Bilge Aslanı</option>
+            <option value="10">Merak: Bilgi Peşindeki Küçük Baykuş</option>
+        </select>
+        <button onclick="writeStory()">MASALI OLUŞTUR ✍️</button>
+    </div>
+</div>
+
+<script>
+    const STORIES = {
+        "1": "Evvel zaman içinde, suları kristal kadar berrak olan Gümüş Göl’ün kıyısında yaşayan yaşlı bir balıkçı ve onun hiç yalan söylemeyen sadık bir dostu varmış. Bu dost, gölün tüm sırlarını bilen bilge bir su kaplumbağasıymış. Bir gün köye gelen bir yabancı, gölün dibinde paha biçilemez inciler olduğunu iddia ederek köylülerin aklını çelmeye başlamış. Kaplumbağa 'Gölün dibinde inci değil, sadece tertemiz bir huzur var' dese de kimse ona inanmamış. Hırs gözlerini kör eden köylüler göle ağlar atmış, suları bulandırmış ve gölün sakinliğini tamamen bozmuşlar. Günlerce süren aramalardan sonra ellerinde sadece çamur ve yorgunluk kalmış. O yabancı ise köylülerin altınlarını alıp çoktan uzaklara kaçmış. Köylüler hatasını anlayınca kaplumbağadan af dilemişler ama göl artık eski berraklığını kaybetmiş. Onlara dönüp 'Yalan, suyun üstündeki köpük gibidir; gerçek ise dibindeki kaya gibi sağlamdır' demiş. Uzun yıllar süren çabalar sonunda göl temizlenmiş ama köylüler o günden sonra dürüstlüğün değerini hiç unutmamışlar. Gerçeğin parıltısı, sahte incilerin ışığından çok daha parlakmış.",
+        "2": "Gökyüzünün en yüksek zirvelerinde, kanat çırpışıyla fırtınalar estiren mağrur bir kartal yaşarmış. Bu kartal, her uçuşunda diğer kuşlara tepeden bakar, kendisinin evrenin tek hakimi olduğunu sanırmış. 'Ben güneşin kardeşiyim, rüzgarın efendisiyim' diyerek kibrini her fırsatta dile getirirmiş. Bir gün büyük bir fırtına kopmuş ve kartalın kanatları yorgunluktan sarsılmaya başlamış. Sığınacak bir yer ararken küçümsediği serçelerin küçücük bir oyukta huzurla beklediğini görmüş. Kibirli olduğu için onların yanına inmeye tenezzül etmemiş ve fırtınanın ortasında kalmış. Rüzgar onu kayalıklara doğru savururken, kanatlarının gücü artık yetmiyormuş. Tam yere çakılacakken, daha önce alay ettiği küçük bir kuş sürüsü onu kanatlarıyla destekleyerek güvenli bir yere taşımış. Kartal o an anlamış ki; fiziksel güç ne kadar büyük olursa olsun, kibir insanı en zayıf anında yalnız bırakırmış. Uyandığında artık o eski mağrur bakışları yokmuş; herkese teşekkür ederek alçakgönüllülüğün ne kadar büyük bir erdem olduğunu öğrenmiş. Artık gökyüzünde hakimiyet değil, dostluk için kanat çırpıyormuş.",
+        "3": "Ormanın en derinlerinde yaşayan ve her gölgeden kaçan küçük bir karınca varmış. Bu karınca, sadece kendi ağırlığını taşımaktan bile korkar, her yağmur damlasını bir felaket sanırmış. Bir gün kraliçe karınca hastalanmış ve ona tek şifa olacak otun nehrin karşı kıyısında olduğu anlaşılmış. Kimse o hırçın nehri geçmeye cesaret edemezken, bizim küçük korkak karınca sessizce öne çıkmış. 'Korkuyorum ama gitmezsem herkes ölecek' diyerek nehrin kıyısına varmış. Bir yaprak parçasını sal yapmış, rüzgarla dans etmiş ve azgın dalgaların arasından süzülmüş. Karşı kıyıya ulaştığında, korkusunun aslında hayal gücünden ibaret olduğunu fark etmiş. Şifalı otu alıp geri döndüğünde artık o eski çekingen halinden eser yokmuş. Cesaretin hiç korkmamak değil, korkuya rağmen doğru olanı yapmak olduğunu tüm koloniye kanıtlamış. Artık ormandaki en büyük yükleri o omuzluyor, her zorlukta en önde yürüyormuş. Cesareti, fiziksel cüssesinden çok daha büyük bir efsaneye dönüşmüş.",
+        "4": "Uçsuz bucaksız bir ovada, gölgesiyle tüm canlıları serinleten dev bir çınar ağacı varmış. Bu çınar, sadece gölgesini değil, dallarındaki meyveleri ve yapraklarını da tüm hayvanlarla paylaşırmış. Bir gün ormana çok bencil bir kurt gelmiş ve 'Bu ağacın altı sadece benim yerim, kimse buraya yaklaşmasın' diyerek herkesi korkutmuş. Çınar ağacı bu duruma çok üzülmüş ve dallarını kurutmaya, meyvelerini vermemeye başlamış. Paylaşımın olmadığı yerde bereketin de olmayacağını kurda anlatmaya çalışmış. Kurt tek başına ağacın altında aç ve susuz kalmış, gölgenin bile sıcak olduğunu hissetmeye başlamış. Diğer hayvanlar ise başka bir ağacın altında el birliğiyle yiyecek toplayıp mutlu mesut yaşıyormuş. Kurt, yalnızlığın ve bencilliğin ne kadar acı bir şey olduğunu anlayıp ağaçtan özür dilemiş. Çınar ağacı tekrar çiçek açmış, meyve vermiş ve ormana huzur geri gelmiş. Paylaşmanın sadece karın doyurmadığını, ruhu da beslediğini o günden sonra tüm ova öğrenmiş.",
+        "5": "Hızlı tavşanla kaplumbağanın o meşhur yarış hikayesini herkes bilir ama kaplumbağanın içindeki o büyük azmi kimse tam anlatmaz. Kaplumbağa yarışı kazanırken sadece yavaş yürümemiş, yol boyunca ayağına batan her dikenli otu bir basamak olarak görmüş. Tavşan uyurken o, güneşi ensesinde hissetmiş ama pes etmeyi bir an bile aklından geçirmemiş. Azim, bitiş çizgisine ne kadar hızlı vardığınla değil, yolda kaç defa durmak isteyip de durmadığınla ilgiliymiş. Kaplumbağa çizgiyi geçtiğinde şöhret için değil, kendi sınırlarını aştığı için mutlu olmuş. Tavşan uyandığında artık çok geçmiş ve kaplumbağanın o kararlı bakışları ona en büyük ders olmuş. Başarı, tesadüflerin değil, bitmek bilmeyen bir sabrın ve emeğin ödülüymüş. Artık ormanda kimse kaplumbağaya 'yavaş' demiyor, herkes onun azmine saygı duyuyormuş. Sabırla yürüyenlerin, her zaman koşanlardan daha uzağa gideceği bir kez daha kanıtlanmış.",
+        "6": "Kurtların uluduğu o meşhur gecelerde, sesi çok kısık olan ve şarkı söyleyemeyen dertli bir kurt varmış. Bu kurt, sesini beğenmediği için asla koroya katılmaz, hep en arkada saklanarak başkalarını dinlermiş. Özgüveni o kadar düşükmüş ki, pençelerinin gücüne bile inanmaz hale gelmiş. Bir gün ormanda kaybolan bir yavru kurdun sesini duymuş ama sesini duyurmak için çok güçlü bağırması gerekiyormuş. 'Yapamam, sesim çok kötü' derken içinden gelen o sevgi seline engel olamamış ve ciğerleri patlayana kadar bağırmış. O gün sesi ormanın en ücra köşelerinden duyulmuş ve yavru kurt kurtarılmış. Kurt anlamış ki; önemli olan sesin güzelliği değil, o sesin arkasındaki yürekmiş. O günden sonra koroda en önde durmuş ve özgüveniyle tüm sürünün lideri olmuş. Kendi kusurlarını kabul edip onlarla barıştığında, aslında dünyanın en güzel sesine sahip olduğunu keşfetmiş.",
+        "7": "Yaralı bir serçe, kışın en sert günlerinde kanadı kırık bir şekilde eski bir çınarın altına sığınmış. Çınar ağacı, yılların yorgunluğuna rağmen dallarını serçenin üzerine kapatmış ve onu dondurucu soğuktan korumuş. Serçe her gün çınarın yaralarını sarmış, dallarındaki böcekleri temizlemiş ve ona en güzel şarkılarını söylemiş. Dostlukları o kadar derinleşmiş ki, kışın kasvetli havası bile onlara bahar gibi gelmeye başlamış. Bahar geldiğinde serçe iyileşmiş ama dostu çınarı terk etmek istememiş. 'Sen bana hayatını verdin, ben sana kalbimi veriyorum' diyerek ağacın tepesine yuvasını kurmuş. Dostluğun, zor zamanlarda el ele vermek ve karşılık beklemeden sevmek olduğunu herkese göstermişler. Artık o çınar ağacı ormanın en canlı, en yeşil ağacıymış; çünkü bir dostun sevgisiyle besleniyormuş.",
+        "8": "Dağın kalbindeki o meşhur mücevherin oluşmasını bekleyen sabırlı bir kaya varmış. Diğer taşlar rüzgarla aşınıp giderken, bu kaya her darbeyi sessizce kabul etmiş. Sabır, sadece beklemek değil, beklerken umudunu korumakmış. Binlerce yıl geçmiş, sular akmış ama kaya yerinden oynamamış. Bir gün bir madenci gelmiş ve kayayı açtığında içinden dünyanın en parlak elması çıkmış. Aceleci olan diğer taşlar çoktan kum olup savrulmuşken, sabreden kaya sonsuz bir güzelliğe bürünmüş. Sabrın sonu selamettir diyenlerin ne kadar haklı olduğu bu parıltıyla kanıtlanmış. En büyük hazineler, en uzun ve en zorlu bekleyişlerin sonunda gizliymiş.",
+        "9": "Ormanın bilge aslanı, her akşam tüm hayvanları toplar ve aralarındaki sorunları adaletle çözermiş. Bir gün bir tilki ve bir tavşan, bir havuç tarlası yüzünden kavga ederek huzura çıkmışlar. Tilki tarlanın kendi toprağında olduğunu, tavşan ise tohumları kendisinin ektiğini iddia ediyormuş. Bilge aslan tarlayı ikiye bölmek yerine, ürünü toplayıp ihtiyacı olan tüm ormana dağıtmış ve tohumu ekenle toprağı koruyana ayrı görevler vermiş. Adaletin sadece mülkiyeti paylaştırmak değil, emeği ve barışı korumak olduğunu onlara anlatmış. O günden sonra ormanda kimse kimsenin hakkına göz dikmemiş, çünkü aslanın terazisinin asla şaşmayacağını bilirlermiş. Gerçek güç, kükremekle değil, herkesin hakkını eşit bir şekilde teslim etmekle ölçülürmüş.",
+        "10": "Küçük bir baykuş, gece boyu uyumak yerine gökyüzündeki yıldızların neden parladığını merak edermiş. Diğer baykuşlar 'Sadece avlanmaya bak' dese de o, bilgi peşinde koşmaktan vazgeçmemiş. Her gece bir bilgeden bir şeyler öğrenmiş ve ormanın en bilgili canlısı haline gelmiş. Merakı onu sadece karnını doyuran bir kuş değil, ormanın yol göstericisi yapan bir lidere dönüştürmüş. Bilginin peşinden koşanların, karanlığı aydınlatacak birer meşaleye dönüşeceğini herkese kanıtlamış. Artık en zor soruların cevabı için herkes küçük baykuşun kapısını çalıyormuş. Merak, keşfedilmemiş dünyaların kapılarını açan sihirli bir anahtarmış."
+    };
+
+    function writeStory() {
+        const topic = document.getElementById('topicSelect').value;
+        const output = document.getElementById('textOutput');
+        
+        if(!topic) return alert("Lütfen bir konu seçiniz!");
+
+        output.innerHTML = '<div class="welcome-box"><p style="color:#ff9800; font-style:italic;">Metin satır satır işleniyor, lütfen bekleyiniz...</p></div>';
+        
+        setTimeout(() => {
+            output.style.display = "block";
+            output.innerHTML = `<div class="story-content">${STORIES[topic]}</div>`;
+            output.scrollTop = 0;
+        }, 1500);
+    }
+</script>
+
+</body>
+</html>
